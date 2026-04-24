@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>unveiled – das Kulturabo für Berlin, spontan buchbar, jeden Monat neu</title>
+<meta name="description" content="unveiled ist dein Kulturabo für Berlin. Erhalte monatliche Credits und buche spontan – für Konzerte, Theater, Kino und Ausstellungen. Jetzt auf die Warteliste setzen.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<!-- Preload Hero Image -->
+<link rel="preload" as="image" href="images/image-01.jpg">
+
+<!-- Canonical & Robots -->
+<link rel="canonical" href="https://unveiled-berlin.de/">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn, iMessage) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unveiled-berlin.de/">
+<meta property="og:site_name" content="unveiled">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="unveiled – dein Kulturabo für Berlin">
+<meta property="og:description" content="Deine Membership für Theater, Kino, Ausstellungen und neue Leute in Berlin. Jetzt auf die Warteliste setzen.">
+<meta property="og:image" content="https://unveiled-berlin.de/images/image-01.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="995">
+<meta property="og:image:alt" content="unveiled – das Kulturabo für Berlin">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="unveiled – dein Kulturabo für Berlin">
+<meta name="twitter:description" content="Deine Membership für Theater, Kino, Ausstellungen und neue Leute in Berlin. Jetzt auf die Warteliste setzen.">
+<meta name="twitter:image" content="https://unveiled-berlin.de/images/image-01.jpg">
+<meta name="twitter:image:alt" content="unveiled – das Kulturabo für Berlin">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'EK Notice Sans';
+    src: url('fonts/EKNoticeSans-Black.woff') format('woff'),
+         url('fonts/EKNoticeSans-Black.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --yellow:  #FAFF86;
+    --dark:    #202621;
+    --white:   #FFFFFF;
+    --light:   #F5F5F5;
+    --muted:   rgba(32,38,33,0.45);
+    --display: 'EK Notice Sans', sans-serif;
+    --body:    'Work Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--dark);
+    font-family: var(--body);
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 22px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: var(--yellow);
+    backdrop-filter: blur(12px);
+    border-bottom-color: rgba(32,38,33,0.1);
+  }
+  nav.scrolled .nav-cta {
+    background: var(--dark);
+    color: var(--yellow);
+  }
+  nav.scrolled svg path,
+  nav.scrolled svg polygon,
+  nav.scrolled svg rect {
+    fill: var(--dark) !important;
+  }
+  .nav-cta {
+    background: var(--dark);
+    color: var(--yellow);
+    font-family: var(--body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  nav.scrolled .nav-link {
+    color: var(--dark);
+  }
+  .nav-link {
+    color: rgba(255,255,255,0.75);
+    font-family: var(--body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s, opacity 0.2s;
+  }
+  .nav-link:hover { opacity: 0.85; }
+  .nav-right { display: flex; align-items: center; gap: 28px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 140px 48px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-video {
+    position: absolute; inset: 0; z-index: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.2;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(to right, rgba(32,38,33,0.72) 45%, rgba(32,38,33,0.2) 100%),
+      linear-gradient(to top, rgba(32,38,33,0.5) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 820px; }
+
+  .hero-label {
+    display: inline-block;
+    font-family: var(--body);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--yellow);
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 40px;
+    animation: up 0.7s ease both;
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(40px, 6.5vw, 110px);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 28px;
+    animation: up 0.7s 0.08s ease both;
+    white-space: nowrap;
+  }
+  .hero h1 em {
+    color: var(--yellow);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.6;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    margin-bottom: 48px;
+    animation: up 0.7s 0.16s ease both;
+  }
+
+  .hero-points {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 14px;
+    margin-bottom: 52px;
+    animation: up 0.7s 0.24s ease both;
+  }
+  .hero-points li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 16px; line-height: 1.5;
+    color: rgba(255,255,255,0.8);
+  }
+  .hero-points li::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--yellow);
+    flex-shrink: 0; margin-top: 8px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--dark);
+    color: var(--yellow);
+    font-family: var(--body);
+    font-size: 1rem; font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: up 0.7s 0.32s ease both;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(250,255,134,0.25);
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .section-label.on-dark { color: rgba(250,255,134,0.6); }
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.05;
+    margin-bottom: 48px;
+  }
+  h2 em { font-style: normal; color: var(--yellow); }
+
+  /* ── PROBLEM ── */
+  .problem {
+    background: var(--light);
+    border-top: 1px solid rgba(32,38,33,0.08);
+  }
+  .problem h2 { max-width: 680px; }
+
+  .problem-points {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0;
+    max-width: 600px;
+  }
+  .problem-points li {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(32,38,33,0.1);
+    font-size: 18px; line-height: 1.5;
+    color: rgba(32,38,33,0.75);
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .problem-points li:first-child { border-top: 1px solid rgba(32,38,33,0.1); }
+  .problem-points li .icon {
+    font-size: 20px; flex-shrink: 0; margin-top: 2px;
+  }
+  .problem-conclusion {
+    margin-top: 32px;
+    display: flex; align-items: center; gap: 16px;
+    font-family: var(--display);
+    font-size: clamp(22px, 3vw, 36px);
+    color: var(--dark);
+  }
+  .problem-conclusion::before {
+    content: '→';
+    font-family: var(--body);
+    font-size: 1.5rem;
+    color: var(--dark);
+    opacity: 0.4;
+  }
+
+  /* ── SOLUTION ── */
+  .solution {
+    background: var(--dark);
+    color: var(--white);
+  }
+  .solution h2 { color: var(--white); max-width: 680px; }
+  .solution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 0;
+  }
+  .sol-card {
+    background: rgba(255,255,255,0.04);
+    padding: 36px 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.25s;
+  }
+  .sol-card:hover { background: rgba(255,255,255,0.07); }
+  .sol-num {
+    font-family: var(--display);
+    font-size: 48px;
+    color: rgba(250,255,134,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .sol-card h3 {
+    font-family: var(--display);
+    font-size: 22px; line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .sol-card p {
+    font-size: 14px; line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--white); }
+  .how h2 { max-width: 500px; }
+  .steps {
+    display: flex; flex-direction: column; gap: 0;
+    max-width: 700px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0 32px;
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(32,38,33,0.08);
+    align-items: start;
+  }
+  .step:first-child { border-top: 1px solid rgba(32,38,33,0.08); }
+  .step-num {
+    font-family: var(--display);
+    font-size: 48px;
+    color: rgba(32,38,33,0.1);
+    line-height: 1;
+    padding-top: 4px;
+  }
+  .step-content h3 {
+    font-family: var(--display);
+    font-size: 24px; line-height: 1.2;
+    margin-bottom: 10px;
+    color: var(--dark);
+  }
+  .step-content p {
+    font-size: 15px; line-height: 1.7;
+    color: rgba(32,38,33,0.6);
+  }
+
+  /* ── COMMUNITY ── */
+  .community {
+    background: var(--dark);
+    color: var(--yellow);
+  }
+  .community h2 { color: var(--dark); max-width: 600px; }
+  .community-sub {
+    font-size: 18px; line-height: 1.6;
+    color: rgba(32,38,33,0.65);
+    max-width: 560px;
+    margin-bottom: 56px;
+    margin-top: -24px;
+  }
+  .event-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .event-card {
+    background: var(--dark);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s;
+  }
+  .event-card:hover { transform: translateY(-4px); }
+  .event-card-img {
+    height: 180px;
+    display: flex; align-items: flex-end;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .event-card-img.img1 {
+    background: linear-gradient(160deg, #2a1a3e 0%, #1a2a3e 100%);
+  }
+  .event-card-img.img2 {
+    background: linear-gradient(160deg, #1a3e2a 0%, #3e2a1a 100%);
+  }
+  .event-card-img.img3 {
+    background: linear-gradient(160deg, #3e1a1a 0%, #1a1a3e 100%);
+  }
+  .event-emoji {
+    font-size: 3rem;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+  .event-tag {
+    position: relative; z-index: 1;
+    background: var(--dark);
+    color: var(--yellow);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 50px;
+  }
+  .event-card-body { padding: 24px; }
+  .event-card-body h3 {
+    font-family: var(--display);
+    font-size: 18px; line-height: 1.3;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .event-card-body p {
+    font-size: 13px; line-height: 1.6;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── STORY ── */
+  .story {
+    background: var(--light);
+  }
+  .story-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .story h2 { margin-bottom: 28px; }
+  .story-text p {
+    font-size: 17px; line-height: 1.8;
+    color: rgba(32,38,33,0.7);
+    margin-bottom: 16px;
+  }
+  .story-text p strong { color: var(--dark); font-weight: 600; }
+  .story-visual {
+    background: var(--dark);
+    border-radius: 16px;
+    aspect-ratio: 4/5;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .story-visual-inner {
+    text-align: center; padding: 40px;
+  }
+  .story-visual-inner p {
+    font-family: var(--display);
+    font-size: 28px; line-height: 1.3;
+    color: var(--yellow);
+    font-style: italic;
+  }
+  .story-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 30%, rgba(250,255,134,0.08), transparent 60%);
+  }
+  .founder-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 32px;
+    padding: 12px 20px;
+    border: 1px solid rgba(32,38,33,0.12);
+    border-radius: 50px;
+    font-size: 14px;
+    color: rgba(32,38,33,0.6);
+  }
+  .founder-avatars {
+    display: flex;
+  }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid var(--white);
+    margin-left: -8px; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .avatar:first-child { margin-left: 0; background: #c8a87a; }
+  .avatar:last-child { background: #7ab8c8; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background: var(--dark);
+    text-align: center;
+    padding: 120px 48px;
+  }
+  .final-cta h2 {
+    font-size: clamp(48px, 7vw, 96px);
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.0;
+  }
+  .final-cta h2 em { color: var(--yellow); font-style: normal; }
+  .final-cta h2 .line2 { display: block; }
+  .final-cta .final-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 48px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #141814;
+    padding: 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  footer p {
+    font-size: 12px; color: rgba(255,255,255,0.3);
+  }
+  .footer-links {
+    display: flex; gap: 28px;
+  }
+  .footer-links a {
+    font-size: 12px; color: rgba(255,255,255,0.35);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--yellow); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── HAMBURGER & MOBILE MENU ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+    z-index: 200;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  nav.scrolled .hamburger span { background: var(--dark); }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: rgba(255,255,255,0.85);
+    font-family: var(--body);
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--yellow); }
+  .mobile-menu .mobile-cta {
+    background: var(--yellow);
+    color: var(--dark);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 8px;
+  }
+  .mobile-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .mobile-close:hover { color: var(--white); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    /* Nav */
+    nav { padding: 16px 20px; }
+    .nav-cta { padding: 8px 16px; font-size: 0.8rem; }
+
+    /* Hero */
+    .hero { padding: 100px 20px 72px; }
+    .hero h1 { font-size: clamp(36px, 10vw, 56px); white-space: normal; }
+    .hero-sub { font-size: 16px; }
+    .hero-inner { max-width: 100%; }
+
+    /* Email form stacks on mobile */
+    .email-form {
+      flex-direction: column !important;
+      max-width: 100% !important;
+    }
+    .email-form input { width: 100%; }
+    .email-form button { width: 100%; justify-content: center; }
+
+    /* Sections */
+    section { padding: 64px 20px; }
+
+    /* Section titles */
+    h2 { font-size: clamp(28px, 8vw, 42px); margin-bottom: 36px; }
+
+    /* Solution section */
+    .solution-grid { grid-template-columns: 1fr; }
+    .solution-inner { grid-template-columns: 1fr !important; gap: 40px !important; }
+
+    /* Phone mockups on mobile - smaller */
+    div[style*="translateX(24px)"] img { width: 130px !important; }
+    div[style*="rotate(2deg)"] img { width: 150px !important; }
+
+    /* Event cards */
+    .event-cards { grid-template-columns: 1fr; }
+
+    /* Steps */
+    .steps { gap: 0; }
+    .step { grid-template-columns: 48px 1fr; gap: 0 16px; padding: 28px 0; }
+    .step-num { font-size: 36px; }
+    .step-content h3 { font-size: 20px; }
+    .step-content p { font-size: 14px; }
+
+    /* Story */
+    .story-inner { grid-template-columns: 1fr; gap: 32px; }
+    .story-visual { aspect-ratio: 3/2; }
+    .story-text p { font-size: 15px; }
+
+    /* Community */
+    .community-sub { font-size: 16px; }
+
+    /* Final CTA */
+    .final-cta { padding: 72px 20px; }
+    .final-cta h2 { font-size: clamp(36px, 10vw, 56px); }
+
+    /* Footer */
+    footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; gap: 24px; }
+    .footer-links { flex-wrap: wrap; gap: 16px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 34px; }
+    h2 { font-size: 28px; }
+    .final-cta h2 { font-size: 34px; }
+  }
+
+  @media (max-width: 768px) {
+    section[style*="background:#141414"] { padding: 64px 20px !important; }
+    .founders-grid h2 { font-size: clamp(28px, 8vw, 42px) !important; }
+    .nav-right { display: none; }
+    .hamburger { display: flex; }
+  }
+
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://unveiled-berlin.de/#organization",
+      "name": "unveiled",
+      "url": "https://unveiled-berlin.de",
+      "logo": "https://unveiled-berlin.de/images/image-01.jpg",
+      "description": "unveiled ist das Kulturabo für Berlin. Spontan buchbare Memberships für Konzerte, Clubnächte, Theater und Ausstellungen.",
+      "areaServed": {
+        "@type": "City",
+        "name": "Berlin"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://unveiled-berlin.de/#website",
+      "url": "https://unveiled-berlin.de",
+      "name": "unveiled – das Kulturabo für Berlin",
+      "description": "Spontan buchbare Memberships für Konzerte, Clubnächte, Theater und Ausstellungen in Berlin.",
+      "publisher": { "@id": "https://unveiled-berlin.de/#organization" },
+      "inLanguage": "de-DE"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" aria-label="unveiled Berlin – Startseite" style="display:inline-block;line-height:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 766.1 179.9" height="26" style="display:block;">
+  <path fill="#faff86" d="M95.8,92.1c0,10.7-3.6,14.8-11.1,14.8s-11.3-4.2-11.3-15.1v-48.1h-28.9v51.4c0,27.2,15.8,39.4,40.2,39.4s39.9-13,39.9-39.4v-51.4h-28.9v48.5Z"/>
+  <path fill="#faff86" d="M180.9,81.4l-21-37.8h-29.3v89.1h27.2c0-14.6,0-31.9-1.1-48.6l27.4,48.6h23.4V43.6h-27.1c0,11.3,0,24.2.5,37.8Z"/>
+  <polygon fill="#faff86" points="371.6 92.2 355.7 43.6 325 43.6 356.7 132.7 384.1 132.7 415.8 43.6 386.5 43.6 371.6 92.2"/>
+  <polygon fill="#faff86" points="419.9 132.7 473.6 132.7 473.6 109.8 448.8 109.8 448.8 98.6 471.1 98.6 471.1 77 448.8 77 448.8 66.5 473.6 66.5 473.6 43.6 419.9 43.6 419.9 132.7"/>
+  <rect fill="#faff86" x="479.6" y="43.6" width="28.9" height="89.1"/>
+  <polygon fill="#faff86" points="543.3 43.6 514.4 43.6 514.4 132.7 571.7 132.7 571.7 108.7 543.3 108.7 543.3 43.6"/>
+  <polygon fill="#faff86" points="576.4 132.7 630.1 132.7 630.1 109.8 605.3 109.8 605.3 98.6 627.5 98.6 627.5 77 605.3 77 605.3 66.5 630.1 66.5 630.1 43.6 576.4 43.6 576.4 132.7"/>
+  <path fill="#faff86" d="M673.1,43.6h-37v89.1h37c29,0,48.5-18.1,48.5-44.8s-19.5-44.3-48.5-44.3ZM670.8,108.7h-5.9v-41.1h5.9c13.6,0,20.9,6.7,20.9,20.5s-7.3,20.6-20.9,20.6Z"/>
+  <path fill="#faff86" d="M227.5,132.7c0,0,39.3,2.6,39.3-38.7v-50.4h-39.3v89.1Z"/>
+  <path fill="#faff86" d="M272.8,94c0,41.3,39.2,38.7,39.3,38.7V43.6h-39.3v50.4Z"/>
+</svg></a>
+  <div class="nav-right">
+    <a href="memberships.html" class="nav-link">So funktioniert's</a>
+    <a href="kulturpartner.html" class="nav-link">Kulturpartner werden</a>
+    <a href="#hero" class="nav-cta">Ich will dabei sein</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Menü schließen">✕</button>
+  <a href="memberships.html">So funktioniert's</a>
+  <a href="kulturpartner.html">Kulturpartner werden</a>
+  <a href="#hero" class="mobile-cta" onclick="document.getElementById('mobileMenu').classList.remove('open')">Ich will dabei sein</a>
+</div>
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <img src="images/image-01.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.55;z-index:0;pointer-events:none;">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="unveiled-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner" style="position:relative;z-index:2;">
+    <h1>Berlin entdecken,<br><em>wie du es willst.</em></h1>
+    <p class="hero-sub">Deine Membership für Theater, Kino, Ausstellungen und neue Leute in Berlin.</p>
+    <div class="email-form" style="display:flex;gap:8px;align-items:center;animation:up 0.7s 0.32s ease both;max-width:560px;">
+      <input type="email" placeholder="Deine E-Mail-Adresse" style="
+        flex:1;
+        padding: 16px 24px;
+        border-radius: 50px;
+        border: none;
+        background: rgba(255,255,255,0.12);
+        color: white;
+        font-family: 'Work Sans', sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        outline: none;
+        backdrop-filter: blur(8px);
+        transition: background 0.2s;
+      " onfocus="this.style.background='rgba(255,255,255,0.18)'" onblur="this.style.background='rgba(255,255,255,0.12)'">
+      <button type="button" style="
+        background: var(--yellow);
+        color: var(--dark);
+        font-family: 'Work Sans', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 16px 28px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; align-items: center; gap: 8px;
+      " onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 30px rgba(250,255,134,0.25)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        Jetzt auf die Warteliste →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- LÖSUNG -->
+<section style="background:var(--dark);padding:100px 48px;overflow:hidden;">
+  <div style="max-width:1200px;margin:0 auto;">
+
+    <!-- Headline -->
+    <div class="reveal" style="margin-bottom:72px;">
+      <p style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,255,134,0.6);margin-bottom:16px;font-family:var(--body);">Die Lösung</p>
+      <h2 style="font-family:var(--display);font-size:clamp(36px,4.5vw,64px);line-height:1.05;color:var(--white);margin:0;max-width:700px;">Alles, was du brauchst,<br>um Berlin zu entdecken.</h2>
+    </div>
+
+    <!-- Main grid: phones left, features right -->
+    <div class="solution-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+
+      <!-- Phone mockups -->
+      <div class="reveal" style="position:relative;display:flex;justify-content:center;align-items:flex-end;gap:-20px;">
+        <!-- Phone 2 (back, slightly behind) -->
+        <div style="position:relative;z-index:1;transform:translateX(24px) rotate(-4deg) translateY(20px);flex-shrink:0;">
+          <img src="images/image-02.png" alt="unveiled App: Event-Übersicht in Berlin" style="width:190px;border-radius:28px;box-shadow:0 32px 80px rgba(0,0,0,0.6);">
+        </div>
+        <!-- Phone 1 (front, prominent) -->
+        <div style="position:relative;z-index:2;transform:rotate(2deg);flex-shrink:0;">
+          <img src="images/image-03.png" alt="unveiled App: Spontan ein Konzert in Berlin buchen" style="width:220px;border-radius:28px;box-shadow:0 40px 100px rgba(0,0,0,0.7);">
+        </div>
+        <!-- Yellow glow behind phones -->
+        <div style="position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);width:300px;height:200px;background:radial-gradient(ellipse,rgba(250,255,134,0.12) 0%,transparent 70%);pointer-events:none;z-index:0;"></div>
+      </div>
+
+      <!-- Feature list -->
+      <div style="display:flex;flex-direction:column;gap:0;">
+
+        <div class="reveal" style="padding:36px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+          <div style="display:flex;align-items:flex-start;gap:20px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.3 179.9" width="36" height="40" style="display:block;flex-shrink:0;margin-top:2px;"><path fill="#faff86" d="M40.4,134.5c0,0,39.3,2.6,39.3-38.7v-50.4h-39.3v89.1Z"/><path fill="#faff86" d="M85.6,45.4v50.4c0,41.3,39.2,38.7,39.3,38.7V45.4h-39.3Z"/></svg>
+            <div>
+              <h3 style="font-family:var(--display);font-size:32px;color:var(--white);margin-bottom:12px;">Finde Dinge, die zu dir passen</h3>
+              <p style="font-size:18px;line-height:1.7;color:rgba(255,255,255,0.5);margin:0;">Theater, Kino, Ausstellungen und Events in Berlin, die man sonst leicht verpasst.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="padding:36px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+          <div style="display:flex;align-items:flex-start;gap:20px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.3 179.9" width="36" height="40" style="display:block;flex-shrink:0;margin-top:2px;"><path fill="#faff86" d="M40.4,134.5c0,0,39.3,2.6,39.3-38.7v-50.4h-39.3v89.1Z"/><path fill="#faff86" d="M85.6,45.4v50.4c0,41.3,39.2,38.7,39.3,38.7V45.4h-39.3Z"/></svg>
+            <div>
+              <h3 style="font-family:var(--display);font-size:32px;color:var(--white);margin-bottom:12px;">Buche spontan mit deinen Credits</h3>
+              <p style="font-size:18px;line-height:1.7;color:rgba(255,255,255,0.5);margin:0;">Mit deiner Membership kannst du jederzeit flexibel buchen, worauf du gerade Lust hast.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="padding:36px 0;">
+          <div style="display:flex;align-items:flex-start;gap:20px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.3 179.9" width="36" height="40" style="display:block;flex-shrink:0;margin-top:2px;"><path fill="#faff86" d="M40.4,134.5c0,0,39.3,2.6,39.3-38.7v-50.4h-39.3v89.1Z"/><path fill="#faff86" d="M85.6,45.4v50.4c0,41.3,39.2,38.7,39.3,38.7V45.4h-39.3Z"/></svg>
+            <div>
+              <h3 style="font-family:var(--display);font-size:32px;color:var(--white);margin-bottom:12px;">Werde Teil der unveiled Community</h3>
+              <p style="font-size:18px;line-height:1.7;color:rgba(255,255,255,0.5);margin:0;">Triff Leute, die genauso Lust haben, Neues zu entdecken wie du.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY EVENTS -->
+<section style="background:var(--yellow);padding:100px 48px;">
+  <div style="max-width:1200px;margin:0 auto;">
+
+    <p class="section-label reveal" style="color:rgba(32,38,33,0.5);">unveiled Community</p>
+    <h2 class="reveal" style="color:var(--dark);margin-bottom:16px;">Das passierte bisher bei unveiled.</h2>
+    <p class="reveal" style="font-size:18px;line-height:1.7;color:rgba(32,38,33,0.6);max-width:640px;margin-bottom:64px;">Exklusive unveiled Events bringen Menschen zusammen, die Lust haben, Berlins Kunst und Kultur gemeinsam zu entdecken.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;" class="events-grid">
+
+      <!-- EVENT 1: Workshop -->
+      <div class="reveal event-block">
+        <div class="slider" id="slider-1">
+          <div class="slides">
+            <img src="images/image-04.jpg" alt="unveiled Community Workshop Berlin">
+            <img src="images/image-05.jpg" alt="unveiled Community Workshop Berlin">
+            <img src="images/image-06.jpg" alt="unveiled Community Workshop Berlin">
+          </div>
+          <button class="slide-btn prev" onclick="slide(1,-1)">&#8592;</button>
+          <button class="slide-btn next" onclick="slide(1,1)">&#8594;</button>
+          <div class="slide-dots" id="dots-1">
+            <span class="dot active" onclick="goTo(1,0)"></span>
+            <span class="dot" onclick="goTo(1,1)"></span>
+            <span class="dot" onclick="goTo(1,2)"></span>
+          </div>
+        </div>
+        <div style="padding:20px 0 0;">
+          <span class="ev-tag">Workshop</span>
+          <h3 class="ev-title">Workshop mit Künstler:innen</h3>
+          <p class="ev-desc">Selbst kreativ werden, neue Leute treffen und einen Abend im Atelier verbringen.</p>
+        </div>
+      </div>
+
+      <!-- EVENT 2: Film Screening -->
+      <div class="reveal event-block">
+        <div class="slider" id="slider-2">
+          <div class="slides">
+            <img src="images/image-07.jpg" alt="unveiled Community Film Screening Berlin">
+            <img src="images/image-08.jpg" alt="unveiled Community Film Screening Berlin">
+            <img src="images/image-09.jpg" alt="unveiled Community Film Screening Berlin">
+          </div>
+          <button class="slide-btn prev" onclick="slide(2,-1)">&#8592;</button>
+          <button class="slide-btn next" onclick="slide(2,1)">&#8594;</button>
+          <div class="slide-dots" id="dots-2">
+            <span class="dot active" onclick="goTo(2,0)"></span>
+            <span class="dot" onclick="goTo(2,1)"></span>
+            <span class="dot" onclick="goTo(2,2)"></span>
+          </div>
+        </div>
+        <div style="padding:20px 0 0;">
+          <span class="ev-tag">Screening</span>
+          <h3 class="ev-title">Film Screening Night</h3>
+          <p class="ev-desc">Entdecke Filme, die man sonst nicht entdeckt. Gemeinsam schauen und danach darüber quatschen.</p>
+        </div>
+      </div>
+
+      <!-- EVENT 3: Ausstellung + DJ -->
+      <div class="reveal event-block">
+        <div class="slider" id="slider-3">
+          <div class="slides">
+            <img src="images/image-10.jpg" alt="DJ-Abend mit der unveiled Community Berlin">
+            <img src="images/image-11.jpg" alt="unveiled Community Event Berlin">
+            <img src="images/image-12.jpg" alt="Ausstellung mit der unveiled Community Berlin">
+          </div>
+          <button class="slide-btn prev" onclick="slide(3,-1)">&#8592;</button>
+          <button class="slide-btn next" onclick="slide(3,1)">&#8594;</button>
+          <div class="slide-dots" id="dots-3">
+            <span class="dot active" onclick="goTo(3,0)"></span>
+            <span class="dot" onclick="goTo(3,1)"></span>
+            <span class="dot" onclick="goTo(3,2)"></span>
+          </div>
+        </div>
+        <div style="padding:20px 0 0;">
+          <span class="ev-tag">Ausstellung & DJ</span>
+          <h3 class="ev-title">Ausstellung, DJ Set und Drinks</h3>
+          <p class="ev-desc">Kunst entdecken, Drinks & Musik genießen und neue Leute treffen.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .event-block { display:flex; flex-direction:column; }
+  .slider {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: #111;
+    cursor: grab;
+    user-select: none;
+  }
+  .slider:active { cursor: grabbing; }
+  .slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    will-change: transform;
+  }
+  .slides img {
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+  .slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(32,38,33,0.7);
+    border: none;
+    color: #faff86;
+    font-size: 1.1rem;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, opacity 0.2s;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+  }
+  .slider:hover .slide-btn { opacity: 1; }
+  .slide-btn.prev { left: 12px; }
+  .slide-btn.next { right: 12px; }
+  .slide-btn:hover { background: rgba(32,38,33,0.95); }
+  .slide-dots {
+    position: absolute;
+    bottom: 12px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 6px;
+    z-index: 10;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .dot.active {
+    background: #faff86;
+    transform: scale(1.3);
+  }
+  .ev-tag {
+    display: inline-block;
+    background: var(--dark);
+    color: var(--yellow);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 50px;
+    margin-bottom: 14px;
+  }
+  .ev-title {
+    font-family: var(--display);
+    font-size: 18px; color: var(--dark);
+    line-height: 1.2; margin-bottom: 10px;
+    white-space: nowrap;
+  }
+  .ev-desc {
+    font-size: 14px; line-height: 1.7;
+    color: rgba(32,38,33,0.6);
+  }
+  @media (max-width: 768px) {
+    .events-grid { grid-template-columns: 1fr !important; }
+    .slide-btn { opacity: 1 !important; }
+    .founders-grid {
+      grid-template-columns: 1fr !important;
+      gap: 36px !important;
+    }
+    .founders-grid > div:first-child {
+      aspect-ratio: 4/3 !important;
+      max-height: 320px;
+    }
+  }
+</style>
+
+<script>
+  const state = {};
+
+  function initSlider(id) {
+    const slider = document.getElementById('slider-' + id);
+    const slides = slider.querySelector('.slides');
+    const imgs = slides.querySelectorAll('img');
+    state[id] = { current: 0, total: imgs.length, startX: 0, isDragging: false };
+
+    // Touch/swipe
+    slider.addEventListener('touchstart', e => {
+      state[id].startX = e.touches[0].clientX;
+      state[id].isDragging = true;
+    }, {passive: true});
+    slider.addEventListener('touchend', e => {
+      if (!state[id].isDragging) return;
+      const diff = state[id].startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) slide(id, diff > 0 ? 1 : -1);
+      state[id].isDragging = false;
+    });
+
+    // Mouse drag
+    slider.addEventListener('mousedown', e => {
+      state[id].startX = e.clientX;
+      state[id].isDragging = true;
+    });
+    slider.addEventListener('mouseup', e => {
+      if (!state[id].isDragging) return;
+      const diff = state[id].startX - e.clientX;
+      if (Math.abs(diff) > 40) slide(id, diff > 0 ? 1 : -1);
+      state[id].isDragging = false;
+    });
+    slider.addEventListener('mouseleave', () => state[id].isDragging = false);
+  }
+
+  function goTo(id, index) {
+    const s = state[id];
+    if (!s) return;
+    s.current = Math.max(0, Math.min(index, s.total - 1));
+    updateSlider(id);
+  }
+
+  function slide(id, dir) {
+    const s = state[id];
+    if (!s) return;
+    s.current = (s.current + dir + s.total) % s.total;
+    updateSlider(id);
+  }
+
+  function updateSlider(id) {
+    const s = state[id];
+    const slider = document.getElementById('slider-' + id);
+    slider.querySelector('.slides').style.transform = `translateX(-${s.current * 100}%)`;
+    const dots = document.querySelectorAll('#dots-' + id + ' .dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === s.current));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    [1, 2, 3].forEach(initSlider);
+  });
+
+  // ── GOOGLE SHEETS EMAIL SIGNUP ──
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbww2isZ_m8Y7pRbxOO9hemag0t3fnDGVvCeVmq9e9Q7E59ZO3EETzqyrxZHxTo9bl6qMw/exec';
+
+  async function submitEmail(input, btn, originalText) {
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      input.style.borderColor = '#ff6b6b';
+      input.placeholder = 'Bitte gültige E-Mail eingeben';
+      setTimeout(() => { input.style.borderColor = ''; input.placeholder = 'Deine E-Mail-Adresse'; }, 2000);
+      return;
+    }
+    btn.textContent = '...';
+    btn.disabled = true;
+    try {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'email=' + encodeURIComponent(email)
+      });
+      input.value = '';
+      btn.textContent = '✓ Eingetragen!';
+      btn.style.background = '#202621';
+      btn.style.color = '#faff86';
+    } catch(err) {
+      btn.textContent = 'Fehler – erneut versuchen';
+      btn.disabled = false;
+      setTimeout(() => { btn.textContent = originalText; }, 3000);
+    }
+  }
+
+  document.querySelectorAll('.email-form').forEach(form => {
+    const input = form.querySelector('input[type="email"]');
+    const btn = form.querySelector('button');
+    if (!input || !btn) return;
+    const originalText = btn.textContent;
+    btn.addEventListener('click', () => submitEmail(input, btn, originalText));
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') submitEmail(input, btn, originalText); });
+  });
+</script>
+
+<!-- 6. STORY -->
+<section style="background:#141414;padding:100px 48px;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;" class="story-inner founders-grid">
+
+    <!-- Foto -->
+    <div class="reveal" style="border-radius:16px;overflow:hidden;aspect-ratio:3/4;">
+      <img src="images/image-13.jpg" alt="Pia Sonnekalb und Sarah Michot, Gründerinnen von unveiled Berlin"
+        style="width:100%;height:100%;object-fit:cover;object-position:top;">
+    </div>
+
+    <!-- Text -->
+    <div>
+      <p class="section-label reveal" style="color:rgba(255,255,255,0.4);">Unsere Geschichte</p>
+      <h2 class="reveal" style="color:#ffffff;margin-bottom:28px;">Warum wir<br><em style="color:var(--yellow);font-style:normal;">unveiled</em> gestartet haben</h2>
+      <p class="reveal" style="font-size:17px;line-height:1.8;color:rgba(255,255,255,0.6);margin-bottom:16px;"><strong style="color:#fff;">Wir sind Sarah und Pia.</strong> Wir lieben Theater, kleine Kinos und Ausstellungen in Berlin.</p>
+      <p class="reveal" style="font-size:17px;line-height:1.8;color:rgba(255,255,255,0.6);margin-bottom:16px;">Aber wir hatten immer das gleiche Problem: Man sucht ewig nach etwas Gutem. Und oft hat niemand Zeit mitzukommen.</p>
+      <p class="reveal" style="font-size:17px;line-height:1.8;color:rgba(255,255,255,0.6);margin-bottom:36px;">Also haben wir unveiled gebaut.</p>
+      <p class="reveal" style="font-size:15px;color:rgba(255,255,255,0.4);margin-bottom:32px;letter-spacing:0.01em;">— Sarah & Pia, Gründerinnen</p>
+      <div class="reveal" style="display:inline-flex;flex-direction:column;gap:10px;">
+        <span style="font-size:12px;color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;">Gefördert durch</span>
+        <div style="background:#ffffff;border-radius:6px;padding:8px 10px;display:inline-block;">
+          <img src="images/bmwk-logo.png" alt="Bundesministerium für Wirtschaft und Klimaschutz" style="height:55px;width:auto;display:block;">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 7. NEWSLETTER CTA -->
+<section id="cta" style="position:relative;padding:120px 48px;background:var(--yellow);overflow:hidden;text-align:center;">
+
+  <!-- subtle dark glow -->
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%, rgba(32,38,33,0.08) 0%, transparent 70%);pointer-events:none;z-index:0;"></div>
+
+  <div style="position:relative;z-index:1;max-width:760px;margin:0 auto;">
+    <h2 class="reveal" style="font-family:var(--display);font-size:clamp(32px,5vw,64px);line-height:1.05;color:var(--dark);margin-bottom:24px;">
+      <em style="color:var(--dark);font-style:normal;">Newsletter abonnieren</em><br>& nichts verpassen!
+    </h2>
+    <p class="reveal" style="font-size:17px;color:rgba(32,38,33,0.6);margin-bottom:40px;">Erfahre als Erste:r, wann unveiled startet und verpasse schon jetzt keine unveiled Events.</p>
+    <div class="email-form reveal" style="max-width:560px;margin:0 auto;">
+      <a href="https://unveiled-berlin.beehiiv.com/?utm_source=website" target="_blank" rel="noopener" style="display:block;width:100%;background:var(--dark);color:var(--yellow);border:none;padding:16px 28px;border-radius:50px;font-family:var(--display);font-size:16px;cursor:pointer;font-weight:700;transition:opacity 0.2s;text-align:center;text-decoration:none;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Jetzt anmelden!</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq" style="background:var(--dark);padding:120px 48px;">
+  <div style="max-width:780px;margin:0 auto;">
+    <h2 class="reveal" style="font-family:var(--display);font-size:clamp(32px,4.5vw,56px);line-height:1.05;color:var(--yellow);margin-bottom:16px;">Häufige Fragen.</h2>
+    <p class="reveal" style="font-family:'Work Sans',sans-serif;font-size:17px;color:rgba(255,255,255,0.5);margin-bottom:64px;">Alles was du über unveiled wissen willst.</p>
+
+    <style>
+      .faq-item { border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .faq-item:first-of-type { border-top: 1px solid rgba(255,255,255,0.1); }
+      .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 24px 0;
+        font-family: 'Work Sans', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--yellow);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        user-select: none;
+      }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after {
+        content: '+';
+        font-size: 24px;
+        font-weight: 300;
+        color: var(--yellow);
+        flex-shrink: 0;
+        transition: transform 0.25s ease;
+        line-height: 1;
+      }
+      .faq-item[open] summary::after { transform: rotate(45deg); }
+      .faq-answer {
+        padding: 0 0 28px 0;
+        font-size: 16px;
+        line-height: 1.8;
+        color: rgba(255,255,255,0.55);
+        max-width: 680px;
+      }
+      @media (max-width: 600px) {
+        #faq { padding: 80px 20px; }
+        .faq-item summary { font-size: 16px; padding: 20px 0; }
+      }
+    </style>
+
+    <details class="faq-item reveal">
+      <summary>Was ist unveiled und wie funktioniert das Kulturabo?</summary>
+      <p class="faq-answer">unveiled ist ein Monatsabo für Berliner Kulturveranstaltungen. Du bekommst jeden Monat eine Anzahl von Credits und buchst damit spontan, was dir gerade passt: Konzerte, Theater, Ausstellungen, Lesungen oder deinen nächsten Museumsbesuch. Kein Einzelticket kaufen, kein Planen im Voraus. Du buchst digital, am selben Tag, wenn du Lust hast.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary>Wie funktioniert das Credit-System bei unveiled?</summary>
+      <p class="faq-answer">unveiled ist ein creditbasiertes Monatsabo. Du bekommst jeden Monat ein fixes Credit-Budget, das du auf Veranstaltungen bei unseren Berliner Kulturpartnern anrechnen kannst. Jede Veranstaltung hat einen festgelegten Credit-Wert. Ein Theaterabend kostet andere Credits als ein Konzert oder eine Clubnacht. Du buchst per App, wann immer du möchtest. Genaue Preise und Pakete geben wir zum Launch bekannt. Trag dich jetzt auf die Warteliste ein und du bekommst alle Infos als Erste:r.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary>Welche Veranstaltungen kann ich in Berlin mit unveiled buchen?</summary>
+      <p class="faq-answer">Mit unveiled buchst du Konzerte, Theatervorstellungen, Clubnächte, Ausstellungen und Lesungen in Berlin. Wir arbeiten mit Berliner Kulturorten aus allen Bezirken zusammen: von kleinen Galerien in Neukölln bis zu Bühnen in Mitte und Prenzlauer Berg. Das Programm wächst jeden Monat.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary>Wie spontan kann ich mit unveiled buchen, gibt es Vorlaufzeiten?</summary>
+      <p class="faq-answer">unveiled ist genau dafür gemacht: spontan buchen, noch am selben Abend hingehen. Es gibt keine Mindest-Vorlaufzeit. Du öffnest die App, siehst was heute Abend läuft und buchst mit deinen Credits. Genau das ist der Unterschied zu klassischen Ticketplattformen.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary>Was passiert mit ungenutzten Credits am Ende des Monats?</summary>
+      <p class="faq-answer">Keine Sorge, deine Credits verfallen nicht sofort: Du kannst ungenutzte Credits bis zu deinem monatlichen Kontingent mitnehmen. Danach werden sie durch neue ersetzt.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary>Wie einfach ist die Kündigung bei unveiled?</summary>
+      <p class="faq-answer">Du kannst unveiled jederzeit kündigen, ohne Mindestlaufzeit. Die Kündigung läuft komplett digital, kein Anruf und kein Formular per Post notwendig. Nach der Kündigung läuft dein Abo bis zum Ende des bereits bezahlten Monats weiter.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary>Für wen ist unveiled geeignet?</summary>
+      <p class="faq-answer">unveiled ist für alle, die in Berlin mehr erleben wollen, aber keine Lust haben, ständig Tickets zu kaufen, Abende zu planen oder überhaupt zu wissen, was gerade läuft. Besonders gut passt unveiled für Menschen, die spontan entscheiden, gerne Neues ausprobieren und die Berliner Kulturszene tatsächlich nutzen wollen statt die Hälfte zu verpassen.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary>Kann ich unveiled als Geschenk kaufen?</summary>
+      <p class="faq-answer">Ja. Eine unveiled Membership ist ein Geschenk für alle, die Berlin lieben oder es besser kennenlernen wollen. Wer schon immer mehr Theater, Konzerte oder Ausstellungen erleben wollte, aber nie den ersten Schritt macht, bekommt mit unveiled genau das: den Einstieg ohne Hürde. Schreib uns für Geschenk-Memberships direkt an info@unveiled.berlin.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary>In welchen Berliner Bezirken kann ich unveiled nutzen?</summary>
+      <p class="faq-answer">unveiled startet mit Kulturpartnern in Mitte und Prenzlauer Berg und wächst kontinuierlich auf weitere Berliner Bezirke aus: darunter Neukölln, Kreuzberg, Charlottenburg, Friedrichshain und weitere. Das Ziel ist ein Netzwerk durch die ganze Stadt, das Berlins echte Kulturszene abbildet: nicht nur die großen Häuser, sondern auch die kleineren Orte, die man leicht verpasst.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary>Was ist der Unterschied zwischen unveiled und einer normalen Ticketplattform?</summary>
+      <p class="faq-answer">Bei einer Ticketplattform kaufst du Einzeltickets für Veranstaltungen, die du sowieso schon kennst. Bei unveiled bekommst du ein monatliches Credit-Budget und entdeckst damit Neues: spontan, ohne Planung, ohne Einzelabrechnung. Das Modell ist eher wie Urban Sports Club als wie Eventim: ein Abo für den Zugang zur ganzen Berliner Kulturszene.</p>
+    </details>
+
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was ist unveiled und wie funktioniert das Kulturabo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "unveiled ist ein Monatsabo für Berliner Kulturveranstaltungen. Du bekommst jeden Monat eine Anzahl von Credits und buchst damit spontan, was dir gerade passt: Konzerte, Theater, Ausstellungen, Lesungen oder deinen nächsten Museumsbesuch. Kein Einzelticket kaufen, kein Planen im Voraus. Du buchst digital, am selben Tag, wenn du Lust hast." }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie funktioniert das Credit-System bei unveiled?",
+      "acceptedAnswer": { "@type": "Answer", "text": "unveiled ist ein creditbasiertes Monatsabo. Du bekommst jeden Monat ein fixes Credit-Budget, das du auf Veranstaltungen bei unseren Berliner Kulturpartnern anrechnen kannst. Jede Veranstaltung hat einen festgelegten Credit-Wert. Ein Theaterabend kostet andere Credits als ein Konzert oder eine Clubnacht. Du buchst per App, wann immer du möchtest." }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Veranstaltungen kann ich in Berlin mit unveiled buchen?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Mit unveiled buchst du Konzerte, Theatervorstellungen, Clubnächte, Ausstellungen und Lesungen in Berlin. Wir arbeiten mit Berliner Kulturorten aus allen Bezirken zusammen: von kleinen Galerien in Neukölln bis zu Bühnen in Mitte und Prenzlauer Berg. Das Programm wächst jeden Monat." }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie spontan kann ich mit unveiled buchen, gibt es Vorlaufzeiten?",
+      "acceptedAnswer": { "@type": "Answer", "text": "unveiled ist genau dafür gemacht: spontan buchen, noch am selben Abend hingehen. Es gibt keine Mindest-Vorlaufzeit. Du öffnest die App, siehst was heute Abend läuft und buchst mit deinen Credits." }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert mit ungenutzten Credits am Ende des Monats?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Deine Credits verfallen nicht sofort: Du kannst ungenutzte Credits bis zu deinem monatlichen Kontingent mitnehmen. Danach werden sie durch neue ersetzt." }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie einfach ist die Kündigung bei unveiled?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Du kannst unveiled jederzeit kündigen, ohne Mindestlaufzeit. Die Kündigung läuft komplett digital, kein Anruf und kein Formular per Post notwendig. Nach der Kündigung läuft dein Abo bis zum Ende des bereits bezahlten Monats weiter." }
+    },
+    {
+      "@type": "Question",
+      "name": "Für wen ist unveiled geeignet?",
+      "acceptedAnswer": { "@type": "Answer", "text": "unveiled ist für alle, die in Berlin mehr erleben wollen, aber keine Lust haben, ständig Tickets zu kaufen, Abende zu planen oder überhaupt zu wissen, was gerade läuft. Besonders gut passt unveiled für Menschen, die spontan entscheiden, gerne Neues ausprobieren und die Berliner Kulturszene tatsächlich nutzen wollen." }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich unveiled als Geschenk kaufen?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Eine unveiled Membership ist ein Geschenk für alle, die Berlin lieben oder es besser kennenlernen wollen. Schreib uns für Geschenk-Memberships direkt an info@unveiled.berlin." }
+    },
+    {
+      "@type": "Question",
+      "name": "In welchen Berliner Bezirken kann ich unveiled nutzen?",
+      "acceptedAnswer": { "@type": "Answer", "text": "unveiled startet mit Kulturpartnern in Mitte und Prenzlauer Berg und wächst auf weitere Berliner Bezirke aus: darunter Neukölln, Kreuzberg, Charlottenburg und Friedrichshain." }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen unveiled und einer normalen Ticketplattform?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Bei einer Ticketplattform kaufst du Einzeltickets für Veranstaltungen, die du sowieso schon kennst. Bei unveiled bekommst du ein monatliches Credit-Budget und entdeckst damit Neues: spontan, ohne Planung, ohne Einzelabrechnung. Das Modell ist eher wie Urban Sports Club als wie Eventim." }
+    }
+  ]
+}
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <a href="index.html" aria-label="unveiled Berlin – Startseite" style="display:inline-block;line-height:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 766.1 179.9" height="26" style="display:block;">
+  <path fill="#faff86" d="M95.8,92.1c0,10.7-3.6,14.8-11.1,14.8s-11.3-4.2-11.3-15.1v-48.1h-28.9v51.4c0,27.2,15.8,39.4,40.2,39.4s39.9-13,39.9-39.4v-51.4h-28.9v48.5Z"/>
+  <path fill="#faff86" d="M180.9,81.4l-21-37.8h-29.3v89.1h27.2c0-14.6,0-31.9-1.1-48.6l27.4,48.6h23.4V43.6h-27.1c0,11.3,0,24.2.5,37.8Z"/>
+  <polygon fill="#faff86" points="371.6 92.2 355.7 43.6 325 43.6 356.7 132.7 384.1 132.7 415.8 43.6 386.5 43.6 371.6 92.2"/>
+  <polygon fill="#faff86" points="419.9 132.7 473.6 132.7 473.6 109.8 448.8 109.8 448.8 98.6 471.1 98.6 471.1 77 448.8 77 448.8 66.5 473.6 66.5 473.6 43.6 419.9 43.6 419.9 132.7"/>
+  <rect fill="#faff86" x="479.6" y="43.6" width="28.9" height="89.1"/>
+  <polygon fill="#faff86" points="543.3 43.6 514.4 43.6 514.4 132.7 571.7 132.7 571.7 108.7 543.3 108.7 543.3 43.6"/>
+  <polygon fill="#faff86" points="576.4 132.7 630.1 132.7 630.1 109.8 605.3 109.8 605.3 98.6 627.5 98.6 627.5 77 605.3 77 605.3 66.5 630.1 66.5 630.1 43.6 576.4 43.6 576.4 132.7"/>
+  <path fill="#faff86" d="M673.1,43.6h-37v89.1h37c29,0,48.5-18.1,48.5-44.8s-19.5-44.3-48.5-44.3ZM670.8,108.7h-5.9v-41.1h5.9c13.6,0,20.9,6.7,20.9,20.5s-7.3,20.6-20.9,20.6Z"/>
+  <path fill="#faff86" d="M227.5,132.7c0,0,39.3,2.6,39.3-38.7v-50.4h-39.3v89.1Z"/>
+  <path fill="#faff86" d="M272.8,94c0,41.3,39.2,38.7,39.3,38.7V43.6h-39.3v50.4Z"/>
+</svg></a>
+  <div class="footer-links">
+    <a href="impressum.html">Impressum</a>
+    <a href="mailto:info@unveiled.berlin">Kontakt</a>
+    <a href="https://www.instagram.com/unveiled.berlin/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </div>
+  <p>© 2026 unveiled Berlin</p>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+</script>
+</body>
+</html>
